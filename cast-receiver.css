@@ -1,0 +1,64 @@
+/*
+ * Ozicast — Google Cast Styled Media Receiver (Warm Paper)
+ *
+ * Host this file alongside:
+ *   - logo.png       (transparent PNG, Ink tonal-disc ogene + wordmark, e.g. 512x128)
+ *   - splash.png     (transparent PNG, centered Ink tonal-disc ogene + OZICAST, e.g. 512x512)
+ *   - watermark.png  (transparent PNG, monochrome dark ink ogene mark, 114x114 @2x -> 57x57)
+ *
+ * Inter (SIL OFL) is loaded from Google Fonts, so no font file needs hosting.
+ *
+ * Register the HTTPS URL of this stylesheet in the Google Cast SDK Developer Console
+ * under Styled Media Receiver, and verify legibility with the Console's Preview button.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+body {
+  font-family: "Inter", "Roboto", sans-serif;
+  color: #1A1613;
+}
+
+/* Full-screen Warm Paper backdrop (#FAF7F2 -> #F6F2EC -> #EFEAE0) */
+.background {
+  background-color: #F6F2EC;
+  background-image: radial-gradient(
+    circle at 40% 35%,
+    #FAF7F2 0%,
+    #F6F2EC 62%,
+    #EFEAE0 100%
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Launch logo (also used while idle if .splash is omitted) */
+.logo {
+  background-image: url("logo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Idle / loading screen */
+.splash {
+  background-color: #F6F2EC;
+  background-image: url("splash.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 320px 320px;
+}
+
+/* Playback progress bar — Ozicast Rust accent (#B85C3B) */
+.progressBar {
+  background-color: #B85C3B;
+}
+
+/* Faint corner ogene watermark during active playback */
+.watermark {
+  background-image: url("watermark.png");
+  background-repeat: no-repeat;
+  background-size: 57px 57px;
+  opacity: 0.22;
+}
